@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ------------------------------------------------
+   GLOBAL
+-------------------------------------------------*/
+body {
+  margin: 0;
+  padding: 0;
+  background: #0d1220;
+  color: #e6eef8;
+  font-family: "Inter", sans-serif;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+/* -------------------------
+   SEARCH BAR (simple version)
+---------------------------*/
+.search-wrapper {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f3f6fa;       /* simple flat background */
+  color: #1a1a1a;
+}
+
+.search-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.search-bar input {
+  width: 420px;
+  padding: 12px 16px;
+  font-size: 16px;
+  
+  border: 1px solid #b8c6d9;   /* simple border */
+  border-radius: 4px 0 0 4px;  /* small radius */
+  
+  outline: none;
+  background: white;
+}
+
+.search-bar input:focus {
+  border-color: #739bd4;
+}
+
+.search-bar button {
+  padding: 13px 26px;
+  border: none;
+  background: #2c6ebf;        /* simple blue button */
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+
+  border-radius: 0 4px 4px 0;  /* small radius */
+}
+
+.search-bar button:hover {
+  background: #1f57a5;
+}
+
+.search-options {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #2d3c50;              /* grey text like screenshot */
+}
+
+.search-options label {
+  margin-right: 20px;
+}
+
+.adv-link {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #1f57a5;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------
+   NAVBAR
+-------------------------------------------------*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: #111a30;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.navbar a {
+  margin-left: 18px;
+  color: #cdd9f1;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------
+   BOOK GRID
+-------------------------------------------------*/
+.wrapper {
+  padding: 40px 60px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.book-card {
+  background: #141c33;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.25s;
+  border: 1px solid #1f2b47;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+}
+
+.book-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.book-card h3 {
+  font-size: 16px;
+  margin: 12px 0 4px;
+}
+
+.book-card p {
+  font-size: 14px;
+  color: #9db0cc;
+  margin: 0;
+}
+
+.btn {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 8px 16px;
+  background: #6366f1;
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #4c4fe0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================
+     SEARCH BAR
+=========================== -->
+<div class="search-wrapper">
+  <h2 class="search-title">Search the Library</h2>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search books, authors..." />
+    <button>Search</button>
+  </div>
+
+  <div class="search-options">
+    <label><input type="radio" name="t" checked> Find books</label>
+    <label><input type="radio" name="t"> Find books & articles</label>
+    <label><input type="radio" name="t"> Library information</label>
+  </div>
+
+  <a class="adv-link">Advanced Search</a>
+</div>
+
+<!-- ==========================
+     NAVBAR
+=========================== -->
+<header class="navbar">
+  <div class="logo">BookShelf</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Books</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+
+<!-- ==========================
+     BOOK GRID (48 BOOKS)
+=========================== -->
+<div class="wrapper">
+
+<h2 style="margin-bottom:20px;">Available Books</h2>
+
+<div class="grid">
+
+<!-- 48 book cards generated -->
+<!-- You can replace covers anytime -->
+
+<!-- ROW 1 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81wgcld4wxL.jpg"><h3>Atomic Habits</h3><p>James Clear</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71KilybDOoL.jpg"><h3>The Alchemist</h3><p>Paulo Coelho</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81bsw6fnUiL.jpg"><h3>The Psychology of Money</h3><p>Morgan Housel</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71aG+xDKSYL.jpg"><h3>Harry Potter</h3><p>J.K. Rowling</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81pZ5D0tVaL.jpg"><h3>Dune</h3><p>Frank Herbert</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71tbalAHYCL.jpg"><h3>1984</h3><p>George Orwell</p><a class="btn">View</a></div>
+
+<!-- ROW 2 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71QKQ9mwV7L.jpg"><h3>The Power of Habit</h3><p>Charles Duhigg</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81gepf1eMqL.jpg"><h3>Ikigai</h3><p>Hector Garcia</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81zmrOjWqlL.jpg"><h3>Sapiens</h3><p>Yuval Noah Harari</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81YkqyaFVEL.jpg"><h3>Mindset</h3><p>Carol Dweck</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/61Iz2yy2CKL.jpg"><h3>Deep Work</h3><p>Cal Newport</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71XMjZuv9dL.jpg"><h3>Rich Dad Poor Dad</h3><p>R. Kiyosaki</p><a class="btn">View</a></div>
+
+<!-- ROW 3 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81gN5+OqrUL.jpg"><h3>Can't Hurt Me</h3><p>David Goggins</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/91vrDRMPm4L.jpg"><h3>Cosmos</h3><p>Carl Sagan</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81dQwQlmAXL.jpg"><h3>Zero to One</h3><p>Peter Thiel</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81AFocW9RPL.jpg"><h3>The Intelligent Investor</h3><p>Benjamin Graham</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81CPuA7RSSL.jpg"><h3>The Subtle Art</h3><p>Mark Manson</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81jLRkIZvNL.jpg"><h3>Start With Why</h3><p>Simon Sinek</p><a class="btn">View</a></div>
+
+<!-- ROW 4 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/914vSJr1pPL.jpg"><h3>Educated</h3><p>Tara Westover</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81eB+7+CkUL.jpg"><h3>The Hobbit</h3><p>J.R.R. Tolkien</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/813uPMOnskL.jpg"><h3>Becoming</h3><p>Michelle Obama</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71xBLRBYOiL.jpg"><h3>The Four Agreements</h3><p>Don Miguel Ruiz</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81s6DUyQCZL.jpg"><h3>To Kill A Mockingbird</h3><p>Harper Lee</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81iqZ2HHD-L.jpg"><h3>The Fault in Our Stars</h3><p>John Green</p><a class="btn">View</a></div>
+
+<!-- ROW 5 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71sgD9+H-CL.jpg"><h3>The Art of War</h3><p>Sun Tzu</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81r5gKTPoBL.jpg"><h3>Atomic Love</h3><p>Jennie Fields</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71tVodckIPL.jpg"><h3>Steve Jobs</h3><p>Walter Isaacson</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/91uwocAMtSL.jpg"><h3>Gone Girl</h3><p>Gillian Flynn</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81chf5aK0yL.jpg"><h3>Shatter Me</h3><p>Tahereh Mafi</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/817tHNcyAgL.jpg"><h3>It Ends With Us</h3><p>Colleen Hoover</p><a class="btn">View</a></div>
+
+<!-- ROW 6 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81WojUxbbFL.jpg"><h3>Where the Crawdads Sing</h3><p>Delia Owens</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71aFt4+OTOL.jpg"><h3>The Kite Runner</h3><p>Khaled Hosseini</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81VStYnDGrL.jpg"><h3>The Midnight Library</h3><p>Matt Haig</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81p5qTlJEzL.jpg"><h3>One Indian Girl</h3><p>Chetan Bhagat</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81Y3VQFdG2L.jpg"><h3>Wings of Fire</h3><p>A.P.J Abdul Kalam</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81AfzrT45bL.jpg"><h3>The Girl on the Train</h3><p>Paula Hawkins</p><a class="btn">View</a></div>
+
+<!-- ROW 7 -->
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81s0B6NYXML.jpg"><h3>The Da Vinci Code</h3><p>Dan Brown</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81gepf1eMqL.jpg"><h3>Ikigai</h3><p>Hector Garcia</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/71wVof1B0kL.jpg"><h3>Do It Today</h3><p>Darius Foroux</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/91xrEMcvmxL.jpg"><h3>The Lean Startup</h3><p>Eric Ries</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81WcnNQ-TCL.jpg"><h3>The Book Thief</h3><p>Markus Zusak</p><a class="btn">View</a></div>
+<div class="book-card"><img src="https://m.media-amazon.com/images/I/81qKUlV8JNL.jpg"><h3>The Help</h3><p>Kathryn Stockett</p><a class="btn">View</a></div>
+
+</div>
+</div>
+
+</body>
+</html>

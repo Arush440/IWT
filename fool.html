@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rotating Flower</title>
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Arial}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(circle at 10% 10%, #10243a 0%, rgba(16,36,58,0.7) 25%, rgba(8,12,20,1) 100%);
+      color:#fff;
+      overflow:hidden;
+    }
+
+    /* Container that sizes the SVG nicely */
+    .stage{
+      width:min(560px, 85vw);
+      aspect-ratio:1/1;
+      display:grid;place-items:center;
+      gap:12px;
+    }
+
+    /* The flower group is rotated with CSS animation */
+    svg{width:100%;height:100%;display:block}
+    .flower{
+      transform-box: fill-box; /* ensure transform-origin uses the SVG box */
+      transform-origin: 50% 50%;
+      animation: spin 6s linear infinite;
+      transition: filter .2s ease;
+    }
+
+    /* slow gentle wobble on top of rotation */
+    .flower .petal{ transform-box: fill-box; transform-origin: 50% 50%; }
+
+    @keyframes spin{
+      from{transform: rotate(0deg)}
+      to{transform: rotate(360deg)}
+    }
+
+    /* Pause rotation on hover, and make bloom glow */
+    .stage:hover .flower{ animation-play-state:paused; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,192,203,.12)); }
+
+    /* Center controls */
+    .caption{ text-align:center; font-size:14px; opacity:.9; margin-top:8px }
+
+    /* Small range control styling */
+    .controls{ display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px }
+    .controls input[type=range]{ width:180px }
+
+    /* Make petals slightly different colors from center out */
+    .petal{ mix-blend-mode:screen }
+
+    /* For small screens slightly shrink text */
+    @media (max-width:420px){ .caption{font-size:13px} }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Single-file SVG flower. Each petal is an ellipse rotated around the center. -->
+    <svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg" aria-label="Rotating flower">
+      <defs>
+        <radialGradient id="petalGrad" cx="30%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#ffd4e8" />
+          <stop offset="60%" stop-color="#ff6fb3" />
+          <stop offset="100%" stop-color="#c8006d" />
+        </radialGradient>
+        <radialGradient id="centerGrad" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fff59d" />
+          <stop offset="60%" stop-color="#ffd54a" />
+          <stop offset="100%" stop-color="#ff8f00" />
+        </radialGradient>
+      </defs>
+
+      <!-- Background subtle circle for contrast -->
+      <circle cx="0" cy="0" r="110" fill="rgba(255,255,255,0.02)" />
+
+      <!-- Flower group (rotates) -->
+      <g class="flower" id="flower">
+        <!-- Draw 12 petals by repeating an ellipse rotated -->
+        <!-- We'll create them programmatically using JS for colors and slight stagger -->
+        <g id="petals"></g>
+
+        <!-- center -->
+        <circle cx="0" cy="0" r="18" fill="url(#centerGrad)" stroke="#6b3b00" stroke-opacity="0.12" stroke-width="1" />
+        <!-- small highlight to make it pop -->
+        <circle cx="-5" cy="-6" r="6" fill="rgba(255,255,255,0.6)" opacity="0.35" />
+      </g>
+
+      <!-- Stem and leaves (decorative) -->
+      <g transform="translate(-40,70) rotate(-8)" opacity="0.9">
+        <path d="M0 0 C 18 -10, 34 -60, 6 -110" stroke="#2b5f2b" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.95" />
+        <path d="M8 -40 C 32 -30, 60 -16, 54 -4 C 32 8, 10 -6, 8 -40" fill="#2b5f2b" opacity="0.9" />
+      </g>
+    </svg>
+
+    <div style="text-align:center">
+      <div class="caption">A rotating flower — hover to pause and admire the bloom.</div>
+      <div class="controls">
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="20" value="6" />
+        <label for="petals">Petals</label>
+        <input id="petalsRange" type="range" min="6" max="18" value="12" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Create petals and attach them to the SVG. This keeps the HTML tidy while still being single-file.
+    const petalCountInput = document.getElementById('petalsRange');
+    const petalsContainer = document.getElementById('petals');
+    const speedControl = document.getElementById('speed');
+    const flower = document.getElementById('flower');
+
+    function drawPetals(count){
+      petalsContainer.innerHTML = '';
+      for(let i=0;i<count;i++){
+        const angle = (360 / count) * i;
+        // Create an ellipse for the petal
+        const petal = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+        petal.setAttribute('cx','0');
+        petal.setAttribute('cy','-48'); // move it upwards from center
+        petal.setAttribute('rx','14');
+        petal.setAttribute('ry','34');
+        petal.setAttribute('class','petal');
+        // Slightly vary the fill per petal using HSL so colors are lively
+        const hue = 320 - (i * (28 / Math.max(1,count)) );
+        petal.setAttribute('fill', `url(#petalGrad)` );
+        petal.setAttribute('transform', `rotate(${angle})`);
+        // make a tiny individual rotation to add wobble
+        petal.style.transition = 'transform .3s ease';
+        petalsContainer.appendChild(petal);
+      }
+    }
+
+    // initial draw
+    drawPetals(parseInt(petalCountInput.value,10));
+
+    // update speed control by changing the animation duration
+    speedControl.addEventListener('input', ()=>{
+      const secs = Math.max(0.5, parseFloat(speedControl.value));
+      flower.style.animationDuration = secs + 's';
+    });
+
+    // change number of petals
+    petalCountInput.addEventListener('input', ()=>{
+      drawPetals(parseInt(petalCountInput.value,10));
+    });
+
+    // small periodic wobble for petals
+    setInterval(()=>{
+      const petals = document.querySelectorAll('.petal');
+      petals.forEach((p,idx)=>{
+        const wobble = (Math.sin(Date.now()/700 + idx) * 3);
+        p.setAttribute('transform', p.getAttribute('transform').replace(/rotate\(([-0-9.]+)\)/, m=>m) + ` rotate(${wobble})`);
+      });
+    }, 140);
+
+    // expose functions for quick tinkering in devtools
+    window.__flower = { drawPetals };
+  </script>
+</body>
+</html>

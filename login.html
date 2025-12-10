@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smooth Flip Login</title>
+
+<style>
+/* --------------------- BACKGROUND IMAGE --------------------- */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Poppins, sans-serif;
+
+    /* Your background image */
+    background: url('background.jpg') no-repeat center center / cover;
+}
+
+/* Hidden Checkbox */
+#toggle { display: none; }
+
+/* --------------------- SLIDING SWITCH --------------------- */
+.switch-box {
+    width: 240px;
+    height: 55px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    position: relative;
+    cursor: pointer;
+    margin: 0 auto 35px;
+    backdrop-filter: blur(10px);
+}
+
+.switch-box span {
+    width: 50%;
+    text-align: center;
+    font-size: 15px;
+    color: #ffffffd0;
+    font-weight: 500;
+    z-index: 2;
+}
+
+/* ⭐ SOLID SLIDING BUTTON */
+.slider {
+    position: absolute;
+    width: 120px;
+    height: 45px;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #4a4aff, #ff2bbe);
+    opacity: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+
+    transition: 0.45s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    z-index: 3;
+}
+
+/* Slider text */
+.slider::after {
+    content: "Sign In";
+}
+
+/* Slide right */
+#toggle:checked + label .slider {
+    transform: translateX(120px);
+}
+
+/* Change text */
+#toggle:checked + label .slider::after {
+    content: "Sign Up";
+}
+
+/* --------------------- FLIP CARD --------------------- */
+.flip-wrapper {
+    perspective: 1500px;
+}
+
+.flip-card {
+    width: 390px;
+    height: 480px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+}
+
+/* Flip animation */
+#toggle:checked ~ .flip-wrapper .flip-card {
+    transform: rotateY(180deg);
+}
+
+/* --------------------- FORMS --------------------- */
+form {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.23);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 40px 35px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+form h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* Labels */
+label.form-label {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+/* ⭐ SHORTER CENTERED INPUTS */
+input {
+    width: 80%;
+    margin: 0 auto 20px auto;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255,255,255,0.90);
+    transition: 0.2s;
+}
+
+input:focus {
+    background: white;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+/* Buttons */
+button {
+    width: 80%;
+    margin: 10px auto 0 auto;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+/* Back side form */
+.signup {
+    transform: rotateY(180deg);
+}
+
+/* Fade timing */
+.signup { 
+    opacity: 0; 
+    transition: opacity 0.3s linear 0.45s; 
+}
+
+#toggle:checked ~ .flip-wrapper .signup { 
+    opacity: 1; 
+}
+
+.signin { 
+    opacity: 1; 
+    transition: opacity 0.3s; 
+}
+
+#toggle:checked ~ .flip-wrapper .signin { 
+    opacity: 0; 
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+    <!-- Toggle Switch -->
+    <input type="checkbox" id="toggle">
+
+    <label for="toggle" class="switch-box">
+        <span>Sign In</span>
+        <span>Sign Up</span>
+        <div class="slider"></div>
+    </label>
+
+    <!-- Flip Card -->
+    <div class="flip-wrapper">
+        <div class="flip-card">
+
+            <!-- SIGN IN -->
+            <form class="signin">
+                <h2>Welcome Back</h2>
+
+                <label class="form-label">Email</label>
+                <input type="email" placeholder="Enter your email">
+
+                <label class="form-label">Password</label>
+                <input type="password" placeholder="Enter your password">
+
+                <button>Sign In</button>
+            </form>
+
+            <!-- SIGN UP -->
+            <form class="signup">
+                <h2>Create Account</h2>
+
+                <label class="form-label">Name</label>
+                <input type="text" placeholder="Enter your name">
+
+                <label class="form-label">Email</label>
+                <input type="email" placeholder="Enter your email">
+
+                <label class="form-label">Password</label>
+                <input type="password" placeholder="Create a password">
+
+                <button>Sign Up</button>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

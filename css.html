@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .para1{
+            font-size: large;
+            color: #00FF00;
+        }
+        .para2:first-letter{
+            font-size: smaller;
+        }
+        a:link{
+            color: red;
+            background-color: blue;
+        }
+        a:visited{
+            color: #00FF00;
+            background-color: aliceblue;
+        }
+        a:hover{
+            color: blanchedalmond;
+            background-color: red;
+            text-decoration:line-through;
+        }
+        a:active{
+            background-color: orange;
+        }
+        p::before{
+            content: "this is af";
+            color: red;
+        }
+        .in:hover{
+            outline: dashed;
+            color: #00FF00;
+            border: double;
+            font-size: 15px;
+        }
+    </style>
+</head>
+    <body>
+        <p class="para1">hi there you</p>
+        <p class="para1 para2"> i got 2 settings unlike you</p>
+        <a href="https://www.whatsapp.com" target="_blank"> arush</a>
+        <form>
+            <label>
+                First Name : <input type="text" class="in">
+            </label>
+        </form>
+    </body>
+</html>
